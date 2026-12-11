@@ -602,10 +602,11 @@ let tx=new Map(),pots=new Map(),plan=DEFAULT_PLAN,planReady=false,month=today().
 /* dollar rate: automatic (fetched every few hours, kept on the device) unless the user chooses their own */
 const FXK='pocketlog.fx';let fx=null,fxBusy=false;try{fx=JSON.parse(localStorage.getItem(FXK))}catch(e){}
 if(!(fx&&+fx.r>0))fx=null;
-const autoRate=()=>plan.rateMode!=='own';
+// only the phone app can reach the rate source; Claude pages may not connect to other sites, so there the user's own rate is used
+const autoRate=()=>IS_APP&&plan.rateMode!=='own';
 const rate=()=>autoRate()&&fx?fx.r:+plan.rate>0?+plan.rate:1680;
 async function getFx(force){
- if(fxBusy||(!force&&fx&&Date.now()-fx.t<6*36e5)||navigator.onLine===false)return;fxBusy=true;
+ if(!IS_APP||fxBusy||(!force&&fx&&Date.now()-fx.t<6*36e5)||navigator.onLine===false)return;fxBusy=true;
  const src=[['https://open.er-api.com/v6/latest/USD',j=>[j.rates&&j.rates.IQD,j.time_last_update_unix*1e3]],
   ['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.min.json',j=>[j.usd&&j.usd.iqd,Date.parse(j.date)]],
   ['https://latest.currency-api.pages.dev/v1/currencies/usd.min.json',j=>[j.usd&&j.usd.iqd,Date.parse(j.date)]]];
@@ -992,7 +993,7 @@ function maybeTour(){if(!IS_APP)return;let seen=false;try{seen=!!localStorage.ge
  if(!seen&&!tx.size&&!pots.size&&!plan.income?.length&&!plan.fixed?.length)setTimeout(()=>{if(!tour&&!document.querySelector('dialog[open]'))startTour()},300)}
 
 $('#date').value=today();
-$('#sync').hidden=IS_APP; // the phone app keeps everything on the phone, so there is no sync status to show
+$('#sync').hidden=IS_APP;$('#rmode').hidden=!IS_APP; // the phone app keeps everything on the phone, so there is no sync status to show
 render();init();getFx();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)getFx()});addEventListener('online',()=>getFx());
 }
