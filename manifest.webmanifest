@@ -1,0 +1,28 @@
+{
+ "name": "Dinar diary",
+ "short_name": "Dinar diary",
+ "description": "A personal money diary in Iraqi dinar and US dollars.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f3f2ef",
+ "theme_color": "#1a2850",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
