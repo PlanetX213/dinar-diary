@@ -1,5 +1,6 @@
-const V='dinar-diary-v3';
-const CORE=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const V='dinar-diary-v4';
+// only what the app needs to open; the big icons are fetched by the phone when it installs
+const CORE=['./','index.html','manifest.webmanifest','icon-180.png'];
 const FONT_CSS='https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap';
 // Save the fonts at install, so even a first launch with no internet looks right. Best effort: never blocks install.
 async function saveFonts(c){try{
