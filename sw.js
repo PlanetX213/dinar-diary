@@ -1,6 +1,12 @@
-const V='dinar-diary-v1';
+const V='dinar-diary-v2';
 const CORE=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
+const FONT_CSS='https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap';
+// Save the fonts at install, so even a first launch with no internet looks right. Best effort: never blocks install.
+async function saveFonts(c){try{
+ const res=await fetch(FONT_CSS,{mode:'cors'});if(!res.ok)return;const css=await res.clone().text();await c.put(FONT_CSS,res);
+ const urls=[...css.matchAll(/\/\* latin \*\/[^}]*?url\((https:[^)]+)\)/g)].map(m=>m[1]);
+ await Promise.all(urls.map(u=>fetch(u,{mode:'cors'}).then(r=>r.ok?c.put(u,r):0).catch(()=>0)))}catch(e){}}
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(async c=>{await c.addAll(CORE);await saveFonts(c)}).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 // Serve from the phone first, so the app opens with no internet; refresh the copy in the background.
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
