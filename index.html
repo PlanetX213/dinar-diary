@@ -40,7 +40,7 @@ button{cursor:pointer}
 .wrap{max-width:1180px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) max(4vw,14px) 48px}
 .bk{display:flex;flex-wrap:wrap;gap:8px}.bk .sec{min-height:46px;flex:1 1 150px;color:var(--ink)}
 .welcome{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:16px;padding:14px 16px;margin:0 0 16px;font-size:14px;color:var(--mut)}
-.welcome p{margin:0;flex:1 1 260px}.welcome b{color:var(--ink)}.welcome .sec{min-height:44px;color:var(--ink)}.welcome[hidden]{display:none!important}
+.welcome p{margin:0;flex:1 1 260px}.welcome b{color:var(--ink)}.welcome .sec{min-height:44px;color:var(--ink)}.welcome .wb{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 260px}.welcome .wb .sec{flex:1 1 140px}.welcome .pri{background:var(--btn);color:var(--btnink);border-color:transparent;font-weight:600}.welcome[hidden]{display:none!important}
 .serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
 .n{font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
 .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
@@ -215,7 +215,7 @@ dialog::backdrop{background:rgb(8 12 30 / .6)}
   <button class="icon" id="editplan" aria-label="Monthly plan" title="Monthly plan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
  </header>
 
- <div class="welcome" id="welcome" data-v="home" hidden><p><b>Welcome to your own copy.</b> Moving over from the Claude version? There, open Stats, then Backup, and tap Copy backup. Then restore it here.</p><button type="button" class="sec" id="wrestore">Restore a backup</button></div>
+ <div class="welcome" id="welcome" data-v="home" hidden><p><b>Welcome to Dinar diary.</b> Start with your monthly plan: the money you get, your fixed bills and how much you want to save. Everything you log stays on this phone.</p><div class="wb"><button type="button" class="sec pri" id="wplan">Set up my plan</button><button type="button" class="sec" id="wrestore">Restore a backup</button></div></div>
 
  <div class="hero">
   <div class="col">
@@ -461,7 +461,7 @@ function openJar(id){editingJar=id;const p=id?pots.get(id):null;$('#jtitle').tex
 /* ---------- render ---------- */
 function render(){
  const T=totals(month);
- $('#welcome').hidden=!(IS_APP&&store&&!tx.size&&!pots.size);
+ $('#welcome').hidden=!(IS_APP&&store&&!tx.size&&!pots.size&&!plan.income?.length&&!plan.fixed?.length);
  $('#mname').textContent=monthName(month);$('#mlong').textContent=monthLong(month);
  $('#serial').textContent='No. '+month.replace('-',' · ');
  const L=$('#left');L.textContent=sgn(T.left)+fmt(Math.abs(T.left));L.classList.toggle('neg',T.left<0);
@@ -598,6 +598,7 @@ function readBackup(text){rData=null;$('#rok').disabled=true;const bad='That doe
  rData=d;const n=Object.keys(d.tx).length,j=Object.keys(d.pots||{}).length;$('#rinfo').textContent=`Found ${pl(n,'entry','entries')} and ${pl(j,'jar','jars')}${typeof d.exported==='string'?' from '+d.exported:''}.`;$('#rok').disabled=!(n||j)}
 $('#bkrestore').addEventListener('click',()=>openRestore());
 $('#wrestore').addEventListener('click',()=>openRestore());
+$('#wplan').addEventListener('click',()=>$('#editplan').click());
 $('#rtext').addEventListener('input',()=>{if(!$('#rtext').readOnly)readBackup($('#rtext').value)});
 $('#rfile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;const t=await f.text();$('#rtext').value=t;readBackup(t);e.target.value=''});
 $('#rdlg').addEventListener('close',async()=>{if($('#rdlg').returnValue!=='ok'||!rData||!store)return;const d=rData;rData=null;
