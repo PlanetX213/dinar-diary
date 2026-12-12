@@ -141,6 +141,9 @@ h2{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.05;marg
 .jar .nm:hover{text-decoration:underline}
 .jar .v{font-weight:700;font-variant-numeric:tabular-nums}
 .jar .s{font-size:13px;color:var(--mut)}
+.jar .v b{display:block;font-weight:700}.jar .v b+b{font-size:15px}
+.jgrow{display:flex;gap:8px;align-items:center}.jgrow .f{flex:1;min-width:0}
+.jcur{display:flex;gap:4px;flex:none}.jcur button{border:1px solid var(--line);background:none;border-radius:999px;min-height:36px;padding:0 12px;font-size:13px;font-weight:600;color:var(--mut)}.jcur [aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .jar .put{grid-column:1/-1;margin-top:10px;min-height:42px;border-radius:12px;border:1px solid color-mix(in srgb,var(--sav) 50%,transparent);background:color-mix(in srgb,var(--sav) 10%,transparent);color:var(--sav);font-weight:600}
 .jar .take{grid-column:1/-1;border:0;background:none;color:var(--mut);font-size:13px;min-height:36px;text-decoration:underline;text-underline-offset:3px}
 .jar .take:hover{color:var(--out)}
@@ -179,6 +182,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.05;marg
 .tx .w{flex:1}
 .tx .c{display:block;font-weight:600}
 .tx .m{display:block;font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[dir=rtl] .tx .c{text-align:right}
 .tx .a{font-weight:700;font-size:17px;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tx.in .a{color:var(--in)}.tx.sv .a{color:var(--sav)}
 .empty{text-align:center;color:var(--mut);padding:36px 8px}
@@ -398,9 +402,9 @@ dialog::backdrop{background:rgb(8 12 30 / .6)}
 
 <dialog id="jdlg"><form class="dlg" id="jform" method="dialog">
  <h2 id="jtitle">New jar</h2>
- <p class="pnote">A jar keeps money you've decided not to spend, like savings or a vacation.</p>
+ <p class="pnote">A jar keeps money you've decided not to spend, like savings or a vacation. It can hold dollars and dinar side by side.</p>
  <h3>Name</h3><input class="f" id="jname" maxlength="30" placeholder="Vacation">
- <h3>Goal in dinar (optional)</h3><input class="f" id="jgoal" inputmode="numeric" placeholder="e.g. 2m or 2,000,000">
+ <h3>Goal (optional)</h3><div class="jgrow"><input class="f" id="jgoal" inputmode="decimal" placeholder="e.g. 2m or 2,000,000"><div class="jcur" role="group" aria-label="Currency"><button type="button" data-jc="IQD" aria-pressed="true">IQD</button><button type="button" data-jc="USD" aria-pressed="false">$ USD</button></div></div>
  <div class="go" style="margin-top:18px"><button class="sec del" type="button" id="jdel" hidden>Remove empty jar</button><button class="sec" value="cancel" formnovalidate>Cancel</button><button class="save" value="ok">Save jar</button></div>
 </form></dialog>
 
@@ -432,7 +436,7 @@ const IS_APP=document.documentElement.dataset.app==='1',LOCAL_LABEL=IS_APP?'Save
 
 /* ---------- languages: English, Arabic, Kurdish (Sorani). Keys are the English text. ---------- */
 const L10N={
-ar:{'Connecting':'جارٍ الاتصال','Previous month':'الشهر السابق','Next month':'الشهر التالي','Appearance':'المظهر','Appearance: {m}':'المظهر: {m}','Monthly plan':'الخطة الشهرية',
+ar:{"Goal (optional)":"الهدف (اختياري)","≈ {a} in all":"≈ {a} بالمجموع","e.g. 500":"مثلاً 500","AM":"ص","PM":"م","A jar keeps money you've decided not to spend, like savings or a vacation. It can hold dollars and dinar side by side.":"الحصالة تحفظ مالاً قررت ألا تصرفه، مثل الادخار أو السفر. يمكنها أن تحمل الدولار والدينار معاً.",'Connecting':'جارٍ الاتصال','Previous month':'الشهر السابق','Next month':'الشهر التالي','Appearance':'المظهر','Appearance: {m}':'المظهر: {m}','Monthly plan':'الخطة الشهرية',
 'Automatic, follows your device':'تلقائي، حسب جهازك','Dark mode':'الوضع الداكن','Light mode':'الوضع الفاتح',
 'Saved on this phone':'محفوظ على هذا الهاتف','This device only':'على هذا الجهاز فقط','Syncing':'جارٍ المزامنة','Offline, will sync':'غير متصل، ستتم المزامنة لاحقاً','Synced':'تمت المزامنة','Sync problem':'مشكلة في المزامنة',
 'Welcome to Dinar diary.':'أهلاً بك في دفتر الدينار.','Start with your monthly plan: the money you get, your fixed bills and how much you want to save. Everything you log stays on this phone.':'ابدأ بخطتك الشهرية: المال الذي يصلك، وفواتيرك الثابتة، وكم تريد أن تدّخر. كل ما تسجّله يبقى على هذا الهاتف.',
@@ -487,7 +491,7 @@ ar:{'Connecting':'جارٍ الاتصال','Previous month':'الشهر السا
 'Using the automatic rate':'يُستخدم السعر التلقائي الآن','Using your own rate':'يُستخدم سعرك الخاص الآن',
 'Every month':'شهرياً','Every {d}':'أسبوعياً، يوم {d}','How often':'كم مرة','{n} times in {m}: {a} IQD':'{n} مرات في {m}: {a} دينار','≈ {a} IQD a month':'≈ {a} دينار شهرياً',
 'For {m}:':'لشهر {m}:','e.g. Salary':'مثلاً الراتب','e.g. Internet':'مثلاً الإنترنت','Expected: {a} IQD':'المتوقع: {a} دينار','Got it':'وصل','Add {a} from {n}':'أضف {a} من {n}'},
-ckb:{'Connecting':'پەیوەندی دەگرێت','Previous month':'مانگی پێشوو','Next month':'مانگی داهاتوو','Appearance':'ڕووکار','Appearance: {m}':'ڕووکار: {m}','Monthly plan':'پلانی مانگانە',
+ckb:{"Goal (optional)":"ئامانج (ئارەزوومەندانە)","≈ {a} in all":"≈ {a} بە گشتی","e.g. 500":"بۆ نموونە 500","AM":"پ.ن","PM":"د.ن","A jar keeps money you've decided not to spend, like savings or a vacation. It can hold dollars and dinar side by side.":"قوتوو ئەو پارەیە دەپارێزێت کە بڕیارت داوە خەرجی نەکەیت، وەک پاشەکەوت یان گەشت. دەتوانێت دۆلار و دینار پێکەوە هەڵبگرێت.",'Connecting':'پەیوەندی دەگرێت','Previous month':'مانگی پێشوو','Next month':'مانگی داهاتوو','Appearance':'ڕووکار','Appearance: {m}':'ڕووکار: {m}','Monthly plan':'پلانی مانگانە',
 'Automatic, follows your device':'خۆکار، وەک ئامێرەکەت','Dark mode':'دۆخی تاریک','Light mode':'دۆخی ڕووناک',
 'Saved on this phone':'لەسەر ئەم مۆبایلە پاشەکەوتە','This device only':'تەنها لەسەر ئەم ئامێرە','Syncing':'هاوکات دەکرێت','Offline, will sync':'ئۆفلاینە، دواتر هاوکات دەکرێت','Synced':'هاوکات کرا','Sync problem':'کێشە لە هاوکاتکردن',
 'Welcome to Dinar diary.':'بەخێربێیت بۆ دەفتەری دینار.','Start with your monthly plan: the money you get, your fixed bills and how much you want to save. Everything you log stays on this phone.':'بە پلانی مانگانەت دەست پێبکە: ئەو پارەیەی وەریدەگریت، پسوولە جێگیرەکانت، و چەند دەتەوێت پاشەکەوت بکەیت. هەرچی تۆماری دەکەیت لەسەر ئەم مۆبایلە دەمێنێتەوە.',
@@ -709,11 +713,18 @@ const putBack=(id,t)=>async()=>{tx.set(id,t);render();try{await store.set(id,t)}
 
 /* ---------- jars ---------- */
 function jarSvg(pct,i){const h=Math.max(0,Math.min(1,pct))*62;return`<svg viewBox="0 0 64 84" aria-hidden="true"><defs><clipPath id="jc${i}"><path d="M14 18h36c4 0 7 3 7 7v48c0 5-4 9-9 9H16c-5 0-9-4-9-9V25c0-4 3-7 7-7z"/></clipPath><linearGradient id="jg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd08c"/><stop offset="1" stop-color="#b98d2e"/></linearGradient></defs><rect class="fill" x="0" y="${82-h}" width="64" height="${h}" fill="url(#jg${i})" clip-path="url(#jc${i})"/><path d="M14 18h36c4 0 7 3 7 7v48c0 5-4 9-9 9H16c-5 0-9-4-9-9V25c0-4 3-7 7-7z" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/><rect x="16" y="6" width="32" height="10" rx="3" fill="var(--maroon)"/><path d="M15 30v34" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/></svg>`}
+// an amount in its own currency: $ before dollars, IQD after dinar
+const fmtC=(n,c)=>c==='USD'?N(fmtU(Math.round(n*100)/100)):N(fmt(n))+' '+_('IQD');
+// the clock time an entry was written down; left out for entries dated to another day
+const madeAt=t=>{if(!t.ts)return'';const x=new Date(+t.ts);if(ymd(x)!==t.date)return'';const h=x.getHours();return N((h%12||12)+':'+String(x.getMinutes()).padStart(2,'0'))+' '+_(h<12?'AM':'PM')};
 function drawJars(){
- const ps=sortedPots();
- $('#jars').innerHTML=ps.map(([id,p],i)=>{const T=potTotals(id),g=+p.goal||0;
-  const parts=[T.U?N(fmtU(T.U)):'',T.I?N(fmt(T.I))+' '+_('IQD'):''].filter(Boolean).join(' + ')||_('Empty');
-  return`<div class="jar" style="color:var(--sav)">${jarSvg(g?T.v/g:(T.v?.35:0),i)}<button type="button" class="nm" data-edit="${esc(id)}" title="${esc(_('Edit jar'))}">${esc(p.name)}</button><span class="v" style="color:var(--ink)">${N(fmt(T.v))} ${_('IQD')}</span><span class="s">${esc(parts)}${g?' · '+esc(_('{a} of {b}',{a:N(Math.round(T.v/g*100)+'%'),b:N(fmt(g))})):''}</span><button type="button" class="put" data-put="${esc(id)}">${_('Put money in')}</button>${T.U>0||T.I>0?`<button type="button" class="take" data-take="${esc(id)}">${_('Take money out')}</button>`:''}</div>`}).join('')+
+ const ps=sortedPots(),r=rate();
+ $('#jars').innerHTML=ps.map(([id,p],i)=>{const T=potTotals(id),g=+p.goal||0,gc=p.goalCur==='USD'?'USD':'IQD';
+  // dollars and dinar are kept apart; only the goal and the total compare them, at today's rate
+  const all=gc==='USD'?T.U+T.I/r:T.I+T.U*r,mixed=(T.U&&T.I)||(g&&(gc==='USD'?T.I:T.U));
+  const bal=[T.U?`<b>${esc(fmtC(T.U,'USD'))}</b>`:'',T.I?`<b>${esc(fmtC(T.I,'IQD'))}</b>`:''].join('')||`<b>${esc(_('Empty'))}</b>`;
+  const sub=[mixed?_('≈ {a} in all',{a:fmtC(all,gc)}):'',g?_('{a} of {b}',{a:N(Math.round(all/g*100)+'%'),b:fmtC(g,gc)}):''].filter(Boolean).join(' · ');
+  return`<div class="jar" style="color:var(--sav)">${jarSvg(g?all/g:(T.U||T.I?.35:0),i)}<button type="button" class="nm" data-edit="${esc(id)}" title="${esc(_('Edit jar'))}">${esc(p.name)}</button><span class="v" style="color:var(--ink)">${bal}</span><span class="s">${esc(sub)}</span><button type="button" class="put" data-put="${esc(id)}">${_('Put money in')}</button>${T.U>0||T.I>0?`<button type="button" class="take" data-take="${esc(id)}">${_('Take money out')}</button>`:''}</div>`}).join('')+
   `<button type="button" class="jar add" id="newjar">${_('+ New jar')}<br><span style="font-weight:400;font-size:13px">${_('Savings, Vacation, a new phone…')}</span></button>`;
 }
 /* money coming in: each planned income for the month, how much of it arrived, and a one-tap button to log the next payment */
@@ -724,7 +735,10 @@ function drawIncome(mt){
  $('#inclist').innerHTML=rows.map(([r,i])=>{const n=times(r,month),got=mt.filter(([,t])=>t.kind==='in'&&t.cat===r.name).length,a=rowAmt(r);
   const dots=r.every==='week'?`<span class="dots" aria-label="${esc(_('{a} of {b}',{a:got,b:n}))}">${Array.from({length:n},(x,k)=>`<i class="${k<got?'on':''}"></i>`).join('')}</span>`:'';
   return`<div class="incr"><span class="w"><b>${esc(r.name)}</b><span class="m">${esc(a)} · ${esc(rowWhen(r))}</span></span>${dots}${got>=n?`<span class="ok">✓ ${esc(_('Got it'))}</span>`:`<button type="button" class="addin" data-inc="${i}" aria-label="${esc(_('Add {a} from {n}',{a,n:r.name}))}">${esc(N('+'+(r.cur==='USD'?fmtU(r.amount):fmt(r.amount))))}</button>`}</div>`}).join('')}
-function openJar(id){editingJar=id;const p=id?pots.get(id):null;$('#jtitle').textContent=_(p?'Edit jar':'New jar');$('#jname').value=p?.name||'';$('#jgoal').value=p?.goal?fmt(p.goal):'';
+let jarCur='IQD';
+function setJarCur(c){jarCur=c==='USD'?'USD':'IQD';document.querySelectorAll('.jcur button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.jc===jarCur));$('#jgoal').placeholder=_(jarCur==='USD'?'e.g. 500':'e.g. 2m or 2,000,000')}
+$('.jcur').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setJarCur(b.dataset.jc)});
+function openJar(id){editingJar=id;const p=id?pots.get(id):null;$('#jtitle').textContent=_(p?'Edit jar':'New jar');$('#jname').value=p?.name||'';setJarCur(p?.goalCur);$('#jgoal').value=p?.goal?(jarCur==='USD'?String(p.goal):fmt(p.goal)):'';
  $('#jdel').hidden=!(p&&potTotals(id).n===0);$('#jdlg').returnValue='';$('#jdlg').showModal();setTimeout(()=>$('#jname').focus(),50)}
 
 /* ---------- render ---------- */
@@ -768,13 +782,13 @@ function render(){
  else{
   const g={};for(const it of items)(g[it[1].date]=g[it[1].date]||[]).push(it);
   $('#list').innerHTML=Object.keys(g).sort().reverse().map(d=>{
-   const[yy,mm,dd]=d.split('-').map(Number);const lab=d===today()?_('Today'):dayLabel(yy,mm,dd);
+   const[yy,mm,dd]=d.split('-').map(Number);const lab=(d===today()?_('Today')+' · ':'')+dayLabel(yy,mm,dd);
    const ds=g[d].reduce((s,[,t])=>s+(t.kind==='out'?iqd(t):0),0);
    return`<div class="day"><span>${esc(lab)}</span>${ds?`<span>${_('out {n}',{n:`<b>${N(fmt(ds))}</b>`})}</span>`:''}</div>`+g[d].map(([id,t])=>{
-    const sub=[t.kind==='save'?_('Into jar'):t.kind==='take'?_('Taken out of jar'):'',t.note||'',t.cur==='USD'?_('≈ {n} IQD',{n:N(fmt(iqd(t)))}):''].filter(Boolean).join(' · ');
+    const sub=[madeAt(t),t.kind==='save'?_('Into jar'):t.kind==='take'?_('Taken out of jar'):'',t.note||'',t.cur==='USD'?_('≈ {n} IQD',{n:N(fmt(iqd(t)))}):''].filter(Boolean).join(' · ');
     const col=t.kind==='in'?'var(--in)':t.kind==='save'?'var(--sav)':t.kind==='take'?'var(--out)':colorOf(t.cat);
     const cls={in:'in',save:'sv',take:'tk'}[t.kind]||'';const sign={in:'+',save:'→ ',take:'← '}[t.kind]||'−';
-    return`<button class="tx ${cls} ${editing===id?'sel':''}" data-id="${esc(id)}"><span class="sw" style="--c:${col}"></span><span class="w"><span class="c">${esc(label(t))}</span>${sub?`<span class="m">${esc(sub)}</span>`:''}</span><span class="a">${esc(N(sign+showAmt(t)))}</span></button>`}).join('')}).join('');
+    return`<button class="tx ${cls} ${editing===id?'sel':''}" data-id="${esc(id)}"><span class="sw" style="--c:${col}"></span><span class="w"><span class="c" dir="auto">${esc(label(t))}</span>${sub?`<span class="m">${esc(sub)}</span>`:''}</span><span class="a">${esc(N(sign+showAmt(t)))}</span></button>`}).join('')}).join('');
  }
  const prev=shiftMonth(month,-1),pt=monthTx(prev),pT=totals(prev,pt),hasCarry=mt.some(([,t])=>t.carry);
  const cb=$('#carry');cb.hidden=!(pT.left>0&&!hasCarry&&pt.length);
@@ -833,7 +847,7 @@ $('#jars').addEventListener('click',e=>{const p=e.target.closest('[data-put]'),e
  if(e.target.closest('#newjar'))return openJar(null);
  if(ed)return openJar(ed.dataset.edit);
  if(tk)return openTake(tk.dataset.take,null);
- if(p){setView('home');kind='save';potSel=p.dataset.put;editing=null;$('#chips').dataset.h='';drawEntry();$('#form').scrollIntoView({behavior:'smooth',block:'start'})}});
+ if(p){setView('home');kind='save';potSel=p.dataset.put;editing=null;{const j=pots.get(potSel),T=potTotals(potSel);cur=j?.goalCur==='USD'||(T.U>0&&!T.I)?'USD':'IQD'}$('#chips').dataset.h='';drawEntry();$('#form').scrollIntoView({behavior:'smooth',block:'start'})}});
 /* taking money out: a deliberate step with a reason */
 let tPot=null,tEdit=null,tCur='IQD';
 function tCheck(){const a=parseAmt($('#tamt').value),T=potTotals(tPot,tEdit),avail=tCur==='USD'?T.U:T.I;let w='';
@@ -882,7 +896,7 @@ $('#rdlg').addEventListener('close',async()=>{if($('#rdlg').returnValue!=='ok'||
  const obj=r=>r&&typeof r==='object'&&!Array.isArray(r);let n=0;
  try{
   const okId=i=>/^[\w-]{1,64}$/.test(i),str=(x,m)=>typeof x==='string'?x.slice(0,m):'',jobs=[];
-  for(const[i,v]of Object.entries(d.pots||{}))if(okId(i)&&obj(v)&&typeof v.name==='string'){const p={name:v.name.slice(0,30),goal:Math.max(0,+v.goal||0),ts:+v.ts||Date.now()};pots.set(i,p);jobs.push(()=>store.pot(i,p))}
+  for(const[i,v]of Object.entries(d.pots||{}))if(okId(i)&&obj(v)&&typeof v.name==='string'){const p={name:v.name.slice(0,30),goal:Math.max(0,+v.goal||0),goalCur:v.goalCur==='USD'?'USD':'IQD',ts:+v.ts||Date.now()};pots.set(i,p);jobs.push(()=>store.pot(i,p))}
   for(const[i,v]of Object.entries(d.tx))if(okId(i)&&obj(v)&&typeof v.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v.date)&&['in','out','save','take'].includes(v.kind)&&Number.isFinite(+v.amount)){
    const r={kind:v.kind,amount:+v.amount,cur:v.cur==='USD'?'USD':'IQD',cat:str(v.cat,40)||'Other',note:str(v.note,120),date:v.date,ts:+v.ts||Date.now()};
    if(r.cur==='USD')r.rate=+v.rate>0?+v.rate:rate();if(typeof v.pot==='string'&&okId(v.pot))r.pot=v.pot;if(v.carry===true)r.carry=true;
@@ -901,7 +915,7 @@ $('#mode').addEventListener('click',()=>{const next={auto:'dark',dark:'light',li
 
 $('#jdel').addEventListener('click',async()=>{const id=editingJar;if(!id||potTotals(id).n)return;$('#jdlg').close();pots.delete(id);render();try{await store.potDel(id);toast(_('Jar removed'))}catch(e){}});
 $('#jdlg').addEventListener('close',async()=>{if($('#jdlg').returnValue!=='ok'||!store)return;const name=$('#jname').value.trim().slice(0,30);if(!name)return toast(_('Give the jar a name'));
- const id=editingJar||newId(),old=editingJar?pots.get(editingJar):null;const v={name,goal:Math.round(parseAmt($('#jgoal').value)),ts:old?.ts||Date.now()};
+ const id=editingJar||newId(),old=editingJar?pots.get(editingJar):null;const ga=parseAmt($('#jgoal').value),v={name,goal:jarCur==='USD'?Math.round(ga*100)/100:Math.round(ga),goalCur:jarCur,ts:old?.ts||Date.now()};
  pots.set(id,v);if(!editingJar){kind='save';potSel=id}$('#chips').dataset.h='';render();try{await store.pot(id,v);toast(editingJar?_('Jar updated'):_('Jar "{n}" ready',{n:name}))}catch(e){toast(_('Could not save jar'))}});
 // converter + rate
 const fxFrom=src=>{const r=rate();if(src==='u'){const u=parseAmt($('#fxu').value);$('#fxi').value=u?fmt(u*r):''}else{const i=parseAmt($('#fxi').value);$('#fxu').value=i?(Math.round(i/r*100)/100).toLocaleString('en-US'):''}};
