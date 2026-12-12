@@ -303,7 +303,6 @@ dialog::backdrop{background:rgb(8 12 30 / .6)}
    <div class="nf">
     <div>Received<span class="serif n" id="tin">0</span></div>
     <div>Spent<span class="serif n" id="tout">0</span></div>
-    <div class="sv">Into jars<span class="serif n" id="tsav">0</span></div>
     <div class="serial" id="serial">No. 2026 · 12</div>
    </div>
    <div class="fun" id="fun"><div class="l"><span>Fun money left</span><span class="n" id="funl">0</span></div><div class="t"><i style="width:0"></i></div></div>
@@ -359,7 +358,7 @@ dialog::backdrop{background:rgb(8 12 30 / .6)}
  </div>
 
  <section class="jars-sec" data-v="jars">
-  <div class="hd"><h2>Savings jars</h2><span class="sub">Money goes in easily. Taking it out needs a reason. Totals include every month.</span></div>
+  <div class="hd"><h2>Savings jars</h2><span class="sub">Kept apart from your monthly income and spending. Taking money out needs a reason. Totals include every month.</span></div>
   <div class="jars" id="jars"></div>
  </section>
 
@@ -419,7 +418,7 @@ dialog::backdrop{background:rgb(8 12 30 / .6)}
 
 <dialog id="tdlg"><form class="dlg" id="tform" method="dialog">
  <h2 id="ttitle">Take money out</h2>
- <p class="pnote">This breaks the seal on your jar. The money goes back into this month's spending money.</p>
+ <p class="pnote">This breaks the seal on your jar. Your monthly income and spending don't change.</p>
  <div class="tbal" id="tbal"></div>
  <h3>How much?</h3>
  <div class="tcur" role="group" aria-label="Currency"><button type="button" data-tc="IQD" aria-pressed="true">IQD</button><button type="button" data-tc="USD" aria-pressed="false">$ USD</button></div>
@@ -454,11 +453,11 @@ ar:{"Goal (optional)":"الهدف (اختياري)","≈ {a} in all":"≈ {a} ب
 '≈ {a} IQD at {r}':'≈ {a} دينار بسعر {r}','+ New jar':'+ حصالة جديدة','Save changes':'حفظ التغييرات','Add to money in':'أضف إلى الدخل','Add to money out':'أضف إلى المصروف','Put in {j}':'ضع في {j}','Make a jar first':'أنشئ حصالة أولاً','jar':'الحصالة',
 'Still connecting, try again in a moment':'ما زال الاتصال جارياً، حاول بعد لحظة','Punch in an amount first':'أدخل المبلغ أولاً','Updated: {c} {a}':'تم التحديث: {c} {a}','Locked away: {c} {a}':'تم الادخار: {c} {a}','Saved: {c} {a}':'تم الحفظ: {c} {a}',
 'Could not save, check your connection':'تعذّر الحفظ، تحقّق من الاتصال','Deleted {c} {a}':'تم حذف {c} {a}','Could not delete':'تعذّر الحذف','Undo':'تراجع','Leftover from {m}':'المتبقي من {m}','Leftover added':'تمت إضافة المتبقي','Could not save':'تعذّر الحفظ',
-'Savings jars':'حصالات الادخار','Money goes in easily. Taking it out needs a reason. Totals include every month.':'الإيداع سهل، والسحب يحتاج إلى سبب. المجاميع تشمل كل الأشهر.','Empty':'فارغة','Edit jar':'تعديل الحصالة','Put money in':'إيداع مبلغ','Take money out':'سحب مبلغ',
+'Savings jars':'حصالات الادخار',"Kept apart from your monthly income and spending. Taking money out needs a reason. Totals include every month.":"منفصلة عن دخلك ومصروفك الشهري. السحب يحتاج إلى سبب. المجاميع تشمل كل الأشهر.",'Empty':'فارغة','Edit jar':'تعديل الحصالة','Put money in':'إيداع مبلغ','Take money out':'سحب مبلغ',
 'Savings, Vacation, a new phone…':'ادخار، سفرة، هاتف جديد…','New jar':'حصالة جديدة',"A jar keeps money you've decided not to spend, like savings or a vacation.":'الحصالة تحفظ مالاً قررت ألا تصرفه، مثل الادخار أو السفر.',
 'Name':'الاسم','Vacation':'سفرة','Goal in dinar (optional)':'الهدف بالدينار (اختياري)','e.g. 2m or 2,000,000':'مثلاً 2,000,000','Remove empty jar':'إزالة الحصالة الفارغة','Save jar':'حفظ الحصالة',
 'Give the jar a name':'أعطِ الحصالة اسماً','Jar updated':'تم تحديث الحصالة','Jar "{n}" ready':'الحصالة «{n}» جاهزة','Could not save jar':'تعذّر حفظ الحصالة','Jar removed':'تمت إزالة الحصالة',
-"This breaks the seal on your jar. The money goes back into this month's spending money.":'هذا يفتح ختم حصالتك. يعود المال إلى مصروف هذا الشهر.','How much?':'كم؟','Amount to take out':'المبلغ المسحوب','Why do you need it?':'لماذا تحتاجه؟','e.g. car repair':'مثلاً تصليح السيارة',
+"This breaks the seal on your jar. Your monthly income and spending don't change.":"هذا يفتح ختم حصالتك. لا يتغيّر دخلك ولا مصروفك الشهري.",'How much?':'كم؟','Amount to take out':'المبلغ المسحوب','Why do you need it?':'لماذا تحتاجه؟','e.g. car repair':'مثلاً تصليح السيارة',
 'Delete this':'احذف هذا','Keep it in':'أبقِه فيها','Take it out':'اسحبه','The jar only holds {a} in dollars.':'الحصالة فيها {a} فقط بالدولار.','The jar only holds {a} in dinar.':'الحصالة فيها {a} فقط بالدينار.','Write a reason first.':'اكتب السبب أولاً.',
 'Edit: taken from {j}':'تعديل: مسحوب من {j}','Take money out of {j}':'سحب مبلغ من {j}','In the jar: {v}':'في الحصالة: {v}','nothing':'لا شيء','Removed. The money is back in the jar.':'تم الحذف. عاد المال إلى الحصالة.','Took {a} out of {j}':'تم سحب {a} من {j}',
 'Receipt':'الإيصال','Search':'بحث','Search entries':'البحث في القيود','Filter':'تصفية','All':'الكل','Jars':'الحصالات','No entries match.':'لا توجد قيود مطابقة.','Nothing on the receipt for {m} yet.':'لا شيء في إيصال {m} بعد.','Today':'اليوم','out {n}':'مصروف {n}',
@@ -475,11 +474,11 @@ ar:{"Goal (optional)":"الهدف (اختياري)","≈ {a} in all":"≈ {a} ب
 'Food':'طعام','Snacks':'وجبات خفيفة','Shopping':'تسوّق','Going out':'طلعات','Other':'أخرى','Weekly':'أسبوعي','Extra':'إضافي','Jar':'حصالة',
 'App tour':'جولة في التطبيق','Welcome to Dinar diary':'أهلاً بك في دفتر الدينار','A simple diary for your money. This quick tour takes about 30 seconds. Pick your language first.':'دفتر بسيط لأموالك. هذه الجولة السريعة تستغرق نحو 30 ثانية. اختر لغتك أولاً.',
 'Start the tour':'ابدأ الجولة','Skip':'تخطّي','Next':'التالي','Back':'السابق',"Let's go":'لنبدأ',
-'Your month at a glance':'شهرك بنظرة واحدة','This note shows what you have left to spend: money in, minus what you spent and what you put in jars.':'تُظهر هذه الورقة ما تبقّى لك للصرف: الوارد، ناقص ما صرفته وما وضعته في الحصالات.',
+'Your month at a glance':'شهرك بنظرة واحدة',"This note shows what you have left to spend: money in, minus what you spent. Jars are kept apart.":"تُظهر هذه الورقة ما تبقّى لك للصرف: الوارد ناقص ما صرفته. الحصالات منفصلة عنها.",
 'Out, In or Save':'مصروف، دخل أو ادخار','Choose Out for spending, In for money you receive, and Save to put money into a jar.':'اختر «مصروف» لما تصرفه، و«دخل» للمال الذي يصلك، و«ادخار» لوضع المال في حصالة.',
 'Type the amount':'اكتب المبلغ','Use the keypad and the quick buttons. Tap $ USD for dollars; they are converted at the current rate.':'استخدم لوحة الأرقام والأزرار السريعة. اضغط «$ دولار» للمبالغ بالدولار، وتُحوَّل بالسعر الحالي.',
 'Pick a category and save':'اختر الفئة واحفظ','Choose what it was for, add a note if you like, then tap the big button. Done in seconds.':'اختر ما صرفت عليه، وأضف ملاحظة إن أردت، ثم اضغط الزر الكبير. تنتهي خلال ثوانٍ.',
-'Set money aside for savings or a trip. Taking it out asks for a reason, so you think twice.':'جنّب المال للادخار أو للسفر. السحب يطلب منك سبباً، لتفكّر مرتين.',
+"Set money aside in dollars or dinar. Jars are kept apart from your monthly money, and taking money out asks for a reason.":"جنّب المال بالدولار أو بالدينار. الحصالات منفصلة عن مالك الشهري، والسحب يطلب منك سبباً.",
 'Your receipt':'إيصالك','Every entry of the month is listed here. Tap one to change or delete it.':'كل قيود الشهر هنا. اضغط على أي قيد لتعديله أو حذفه.',
 'Your monthly plan':'خطتك الشهرية','Add your income and bills here, in dinar or dollars, monthly or weekly. Expected income then shows on Home, ready to log with one tap.':'أضف هنا دخلك وفواتيرك، بالدينار أو بالدولار، شهرياً أو أسبوعياً. بعدها يظهر دخلك المتوقع في الرئيسية، جاهزاً للتسجيل بلمسة واحدة.',
 'Stats and backup':'الإحصاءات والنسخ الاحتياطي','See where your money went, convert dollars, change the language and back up your data. It lives only on this phone, so back it up now and then.':'شاهد أين ذهبت أموالك، وحوّل الدولار، وغيّر اللغة، واحفظ نسخة من بياناتك. بياناتك موجودة على هذا الهاتف فقط، فاحفظ نسخة منها بين حين وآخر.',
@@ -509,11 +508,11 @@ ckb:{"Goal (optional)":"ئامانج (ئارەزوومەندانە)","≈ {a} in
 '≈ {a} IQD at {r}':'≈ {a} دینار بە نرخی {r}','+ New jar':'+ قوتووی نوێ','Save changes':'پاشەکەوتکردنی گۆڕانکاری','Add to money in':'زیادکردن بۆ داهات','Add to money out':'زیادکردن بۆ خەرجی','Put in {j}':'بیخە ناو {j}','Make a jar first':'سەرەتا قوتوویەک دروست بکە','jar':'قوتوو',
 'Still connecting, try again in a moment':'هێشتا پەیوەندی دەگرێت، دوای کەمێک هەوڵ بدەرەوە','Punch in an amount first':'سەرەتا بڕەکە بنووسە','Updated: {c} {a}':'نوێکرایەوە: {c} {a}','Locked away: {c} {a}':'پاشەکەوت کرا: {c} {a}','Saved: {c} {a}':'تۆمار کرا: {c} {a}',
 'Could not save, check your connection':'پاشەکەوت نەکرا، پەیوەندییەکەت بپشکنە','Deleted {c} {a}':'سڕایەوە: {c} {a}','Could not delete':'نەسڕایەوە','Undo':'گەڕاندنەوە','Leftover from {m}':'ماوەی {m}','Leftover added':'ماوەکە زیاد کرا','Could not save':'پاشەکەوت نەکرا',
-'Savings jars':'قوتووەکانی پاشەکەوت','Money goes in easily. Taking it out needs a reason. Totals include every month.':'دانانی پارە ئاسانە. دەرهێنانی هۆکاری دەوێت. کۆکان هەموو مانگەکان دەگرنەوە.','Empty':'بەتاڵ','Edit jar':'دەستکاریکردنی قوتوو','Put money in':'پارە دابنێ','Take money out':'پارە دەربهێنە',
+'Savings jars':'قوتووەکانی پاشەکەوت',"Kept apart from your monthly income and spending. Taking money out needs a reason. Totals include every month.":"جیایە لە داهات و خەرجی مانگانەت. دەرهێنانی پارە هۆکاری دەوێت. کۆکان هەموو مانگەکان دەگرنەوە.",'Empty':'بەتاڵ','Edit jar':'دەستکاریکردنی قوتوو','Put money in':'پارە دابنێ','Take money out':'پارە دەربهێنە',
 'Savings, Vacation, a new phone…':'پاشەکەوت، گەشت، مۆبایلێکی نوێ…','New jar':'قوتووی نوێ',"A jar keeps money you've decided not to spend, like savings or a vacation.":'قوتوو ئەو پارەیە دەپارێزێت کە بڕیارت داوە خەرجی نەکەیت، وەک پاشەکەوت یان گەشت.',
 'Name':'ناو','Vacation':'گەشت','Goal in dinar (optional)':'ئامانج بە دینار (ئارەزوومەندانە)','e.g. 2m or 2,000,000':'بۆ نموونە 2,000,000','Remove empty jar':'لابردنی قوتووی بەتاڵ','Save jar':'پاشەکەوتکردنی قوتوو',
 'Give the jar a name':'ناوێک بۆ قوتووەکە دابنێ','Jar updated':'قوتووەکە نوێکرایەوە','Jar "{n}" ready':'قوتووی «{n}» ئامادەیە','Could not save jar':'قوتووەکە پاشەکەوت نەکرا','Jar removed':'قوتووەکە لابرا',
-"This breaks the seal on your jar. The money goes back into this month's spending money.":'ئەمە مۆری قوتووەکەت دەشکێنێت. پارەکە دەگەڕێتەوە بۆ پارەی خەرجکردنی ئەم مانگە.','How much?':'چەند؟','Amount to take out':'بڕی دەرهێنان','Why do you need it?':'بۆچی پێویستتە؟','e.g. car repair':'بۆ نموونە چاککردنی ئۆتۆمبێل',
+"This breaks the seal on your jar. Your monthly income and spending don't change.":"ئەمە مۆری قوتووەکەت دەشکێنێت. داهات و خەرجی مانگانەت ناگۆڕێن.",'How much?':'چەند؟','Amount to take out':'بڕی دەرهێنان','Why do you need it?':'بۆچی پێویستتە؟','e.g. car repair':'بۆ نموونە چاککردنی ئۆتۆمبێل',
 'Delete this':'ئەمە بسڕەوە','Keep it in':'با بمێنێتەوە','Take it out':'دەریبهێنە','The jar only holds {a} in dollars.':'قوتووەکە تەنها {a} دۆلاری تێدایە.','The jar only holds {a} in dinar.':'قوتووەکە تەنها {a} دیناری تێدایە.','Write a reason first.':'سەرەتا هۆکارەکە بنووسە.',
 'Edit: taken from {j}':'دەستکاری: دەرهێنراو لە {j}','Take money out of {j}':'پارە دەرهێنان لە {j}','In the jar: {v}':'لە قوتووەکەدا: {v}','nothing':'هیچ','Removed. The money is back in the jar.':'سڕایەوە. پارەکە گەڕایەوە ناو قوتووەکە.','Took {a} out of {j}':'{a} لە {j} دەرهێنرا',
 'Receipt':'پسوولە','Search':'گەڕان','Search entries':'گەڕان لە تۆمارەکان','Filter':'فلتەر','All':'هەموو','Jars':'قوتووەکان','No entries match.':'هیچ تۆمارێک نەدۆزرایەوە.','Nothing on the receipt for {m} yet.':'هێشتا هیچ لە پسوولەی {m}دا نییە.','Today':'ئەمڕۆ','out {n}':'خەرجی {n}',
@@ -530,11 +529,11 @@ ckb:{"Goal (optional)":"ئامانج (ئارەزوومەندانە)","≈ {a} in
 'Food':'خواردن','Snacks':'سووکەخواردن','Shopping':'بازاڕکردن','Going out':'دەرچوون','Other':'هیتر','Weekly':'هەفتانە','Extra':'زیادە','Jar':'قوتوو',
 'App tour':'گەشتی ئەپ','Welcome to Dinar diary':'بەخێربێیت بۆ دەفتەری دینار','A simple diary for your money. This quick tour takes about 30 seconds. Pick your language first.':'دەفتەرێکی سادە بۆ پارەکەت. ئەم گەشتە خێرایە نزیکەی 30 چرکە دەخایەنێت. سەرەتا زمانەکەت هەڵبژێرە.',
 'Start the tour':'دەستپێکردنی گەشت','Skip':'تێپەڕاندن','Next':'دواتر','Back':'گەڕانەوە',"Let's go":'با دەست پێبکەین',
-'Your month at a glance':'مانگەکەت بە یەک سەیرکردن','This note shows what you have left to spend: money in, minus what you spent and what you put in jars.':'ئەم پارە کاغەزە پیشانی دەدات چەندت ماوە بۆ خەرجکردن: داهات، کەم ئەوەی خەرجت کردووە و ئەوەی خستووتە ناو قوتووەکان.',
+'Your month at a glance':'مانگەکەت بە یەک سەیرکردن',"This note shows what you have left to spend: money in, minus what you spent. Jars are kept apart.":"ئەم پارە کاغەزە پیشانی دەدات چەندت ماوە بۆ خەرجکردن: داهات، کەم ئەوەی خەرجت کردووە. قوتووەکان جیان.",
 'Out, In or Save':'خەرجی، داهات یان پاشەکەوت','Choose Out for spending, In for money you receive, and Save to put money into a jar.':'«خەرجی» هەڵبژێرە بۆ خەرجکردن، «داهات» بۆ ئەو پارەیەی وەریدەگریت، و «پاشەکەوت» بۆ خستنە ناو قوتوو.',
 'Type the amount':'بڕەکە بنووسە','Use the keypad and the quick buttons. Tap $ USD for dollars; they are converted at the current rate.':'تەختەی ژمارەکان و دوگمە خێراکان بەکاربهێنە. بۆ دۆلار «$ دۆلار» دابگرە؛ بە نرخی ئێستا دەگۆڕدرێت.',
 'Pick a category and save':'پۆلێک هەڵبژێرە و تۆماری بکە','Choose what it was for, add a note if you like, then tap the big button. Done in seconds.':'هەڵبژێرە بۆ چی بوو، ئەگەر ویستت تێبینییەک زیاد بکە، پاشان دوگمە گەورەکە دابگرە. لە چەند چرکەیەکدا تەواو دەبێت.',
-'Set money aside for savings or a trip. Taking it out asks for a reason, so you think twice.':'پارە بۆ پاشەکەوت یان گەشت جیا بکەرەوە. دەرهێنانی هۆکار دەخوازێت، بۆ ئەوەی دووجار بیر بکەیتەوە.',
+"Set money aside in dollars or dinar. Jars are kept apart from your monthly money, and taking money out asks for a reason.":"پارە بە دۆلار یان دینار جیا بکەرەوە. قوتووەکان جیان لە پارەی مانگانەت، و دەرهێنانی پارە هۆکار دەخوازێت.",
 'Your receipt':'پسوولەکەت','Every entry of the month is listed here. Tap one to change or delete it.':'هەموو تۆمارەکانی مانگ لێرەن. دەست لە هەر یەکێک بدە بۆ گۆڕین یان سڕینەوەی.',
 'Your monthly plan':'پلانی مانگانەت','Add your income and bills here, in dinar or dollars, monthly or weekly. Expected income then shows on Home, ready to log with one tap.':'لێرە داهات و پسوولەکانت زیاد بکە، بە دینار یان دۆلار، مانگانە یان هەفتانە. پاشان داهاتی چاوەڕوانکراو لە سەرەکیدا دەردەکەوێت و بە یەک دەستلێدان تۆمار دەکرێت.',
 'Stats and backup':'ئامار و باکئەپ','See where your money went, convert dollars, change the language and back up your data. It lives only on this phone, so back it up now and then.':'ببینە پارەکەت بۆ کوێ چووە، دۆلار بگۆڕە، زمان بگۆڕە و باکئەپ لە زانیارییەکانت بگرە. تەنها لەسەر ئەم مۆبایلەن، بۆیە جار جار باکئەپیان لێ بگرە.',
@@ -659,7 +658,7 @@ async function init(){
 
 /* ---------- maths (everything totals in dinar) ---------- */
 const monthTx=m=>[...tx.entries()].filter(([,t])=>t.date&&t.date.slice(0,7)===m);
-function totals(m,list){let inn=0,out=0,sav=0;const byCat={};for(const[,t]of list||monthTx(m)){const a=iqd(t);if(t.kind==='in')inn+=a;else if(t.kind==='save')sav+=a;else if(t.kind==='take')sav-=a;else{out+=a;byCat[t.cat]=(byCat[t.cat]||0)+a}}return{inn,out,sav,left:inn-out-sav,byCat}}
+function totals(m,list){let inn=0,out=0,sav=0;const byCat={};for(const[,t]of list||monthTx(m)){const a=iqd(t);if(t.kind==='in')inn+=a;else if(t.kind==='save')sav+=a;else if(t.kind==='take')sav-=a;else{out+=a;byCat[t.cat]=(byCat[t.cat]||0)+a}}return{inn,out,sav,left:inn-out,byCat}} // jars are kept apart: putting money in or taking it out never changes what is left to spend
 function potTotals(id,skip){let I=0,U=0,v=0,n=0;for(const[tid,t]of tx)if((t.kind==='save'||t.kind==='take')&&t.pot===id&&tid!==skip){n++;const s=t.kind==='take'?-1:1;if(t.cur==='USD')U+=s*(+t.amount||0);else I+=s*(+t.amount||0);v+=s*iqd(t)}U=Math.round(U*100)/100;return{I,U,v,n}}
 /* plan rows: {name, amount, cur:'IQD'|'USD', every:'month'|'week', day:0-6}; older rows have neither, so they are dinar, monthly */
 const weekdaysIn=(m,day)=>{const[y,mo]=m.split('-').map(Number),n=new Date(y,mo,0).getDate(),first=new Date(y,mo-1,1).getDay();return Math.floor((n-1-(day-first+7)%7)/7)+1};
@@ -749,7 +748,7 @@ function render(){
  $('#serial').textContent=_('No. {n}',{n:N(month.replace('-',' · '))});
  const L=$('#left');L.textContent=N(sgn(T.left)+fmt(Math.abs(T.left)));L.classList.toggle('neg',T.left<0);
  $('#leftusd').textContent='≈ '+N(sgn(T.left)+fmtU(Math.round(Math.abs(T.left)/rate())));
- $('#tin').textContent=fmt(T.inn);$('#tout').textContent=fmt(T.out);$('#tsav').textContent=fmt(T.sav);
+ $('#tin').textContent=fmt(T.inn);$('#tout').textContent=fmt(T.out);
  const fixed=plan.fixed.map(f=>f.name),fp=funPlanned(month);
  const funLeft=fp-Object.entries(T.byCat).filter(([c])=>!fixed.includes(c)).reduce((s,[,a])=>s+a,0);
  $('#funl').textContent=_('{a} of {b}',{a:N(sgn(funLeft)+fmt(Math.abs(funLeft))),b:N(fmt(fp))});
@@ -967,11 +966,11 @@ let tour=null;
 const phone=()=>matchMedia('(max-width:880px)').matches;
 const TOUR=[
  {t:'Welcome to Dinar diary',p:'A simple diary for your money. This quick tour takes about 30 seconds. Pick your language first.'},
- {v:'home',el:['.note'],t:'Your month at a glance',p:'This note shows what you have left to spend: money in, minus what you spent and what you put in jars.'},
+ {v:'home',el:['.note'],t:'Your month at a glance',p:'This note shows what you have left to spend: money in, minus what you spent. Jars are kept apart.'},
  {v:'home',el:['.kind','.cur'],t:'Out, In or Save',p:'Choose Out for spending, In for money you receive, and Save to put money into a jar.'},
  {v:'home',el:['#keys'],t:'Type the amount',p:'Use the keypad and the quick buttons. Tap $ USD for dollars; they are converted at the current rate.'},
  {v:'home',el:['#chips'],t:'Pick a category and save',p:'Choose what it was for, add a note if you like, then tap the big button. Done in seconds.'},
- {v:'jars',el:['.jars-sec'],t:'Savings jars',p:'Set money aside for savings or a trip. Taking it out asks for a reason, so you think twice.'},
+ {v:'jars',el:['.jars-sec'],t:'Savings jars',p:'Set money aside in dollars or dinar. Jars are kept apart from your monthly money, and taking money out asks for a reason.'},
  {v:'receipt',el:['.lower'],t:'Your receipt',p:'Every entry of the month is listed here. Tap one to change or delete it.'},
  {v:'home',el:['#editplan'],t:'Your monthly plan',p:'Add your income and bills here, in dinar or dollars, monthly or weekly. Expected income then shows on Home, ready to log with one tap.'},
  {v:'stats',el:['#bkcard'],t:'Stats and backup',p:IS_APP?'See where your money went, convert dollars, change the language and back up your data. It lives only on this phone, so back it up now and then.':'See where your money went, convert dollars, change the language and keep a backup copy.'},

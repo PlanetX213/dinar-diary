@@ -1,4 +1,4 @@
-const V='dinar-diary-v6';
+const V='dinar-diary-v7';
 // only what the app needs to open; the big icons are fetched by the phone when it installs
 const CORE=['./','index.html','manifest.webmanifest','icon-180.png'];
 const FONT_CSS='https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Vazirmatn:wght@400;600;700&display=swap';
